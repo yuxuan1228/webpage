@@ -13,6 +13,7 @@
       --accent2:#FFD166; /* yellow */
       --accent3:#7CE3B6; /* mint */
       --text:#2b2b2b;
+      --muted:#6b6b6b;
     }
     html,body{height:100%;}
     body{
@@ -28,18 +29,24 @@
     .logo{display:flex;align-items:center;gap:12px}
     .logo svg{width:84px;height:84px}
     h1{font-size:34px;margin:0;color:#FF6B9A;text-shadow:0 2px 0 rgba(255,255,255,0.6)}
-    p.lead{margin:6px 0 18px;font-size:17px;color:#5b5b5b}
+    p.lead{margin:6px 0 18px;font-size:17px;color:var(--muted)}
 
     .toolbar{display:flex;gap:8px;margin-left:auto}
     .btn{background:var(--accent1);border:none;color:white;padding:8px 12px;border-radius:12px;cursor:pointer;font-weight:700}
     .btn.alt{background:var(--accent3);color:#074f3b}
 
+    /* categories */
+    .categories{display:flex;gap:8px;margin-top:12px}
+    .category-btn{background:#fff;border:1px solid #f0f0f0;padding:8px 12px;border-radius:12px;cursor:pointer;font-weight:700}
+    .category-btn[aria-pressed="true"]{background:linear-gradient(90deg,var(--accent2),var(--accent3));color:#073b4c;border:none}
+
     /* grid of cards */
     .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
-    .tile{background:linear-gradient(180deg,#fff,#f8fbff);border-radius:14px;padding:18px;text-align:center;box-shadow:0 6px 16px rgba(20,40,60,0.06);cursor:pointer;transition:transform .12s ease,box-shadow .12s}
+    .tile{background:linear-gradient(180deg,#fff,#f8fbff);border-radius:14px;padding:18px;text-align:center;box-shadow:0 6px 16px rgba(20,40,60,0.06);cursor:pointer;transition:transform .12s ease,box-shadow .12s;outline:none}
     .tile:active,.tile:hover{transform:translateY(-6px);box-shadow:0 18px 30px rgba(20,40,60,0.10)}
     .tile .emoji{font-size:44px;display:block;margin-bottom:10px}
     .tile .label{font-size:18px;font-weight:800;color:#0B3A4A}
+    .tile.hidden{opacity:0.18;transform:scale(0.98);pointer-events:none}
 
     /* big display area */
     .display{margin-top:22px;background:linear-gradient(90deg,#fff8f9,#f6fffa);border-radius:16px;padding:20px;display:flex;align-items:center;gap:18px}
@@ -47,10 +54,13 @@
     .display .word{font-size:28px;color:#073B4C}
     .display .desc{color:#4b4b4b;margin-top:6px}
 
-    footer{margin-top:18px;color:#6b6b6b;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center}
 
     /* responsive */
-    @media (max-width:800px){
+    @media (max-width:900px){
+      .grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width:600px){
       .grid{grid-template-columns:repeat(2,1fr)}
       .logo svg{width:64px;height:64px}
       h1{font-size:24px}
@@ -84,7 +94,14 @@
       </div>
       <div>
         <h1>Fun English for Kids</h1>
-        <p class="lead">Bright, playful lessons — tap a card to see and hear the word!</p>
+        <p class="lead">Bright, playful lessons — choose a category and tap a card to see and hear the word!</p>
+        <div class="categories" role="tablist" aria-label="Categories">
+          <button class="category-btn" data-cat="all" aria-pressed="true">All</button>
+          <button class="category-btn" data-cat="animals" aria-pressed="false">Animals</button>
+          <button class="category-btn" data-cat="colors" aria-pressed="false">Colors</button>
+          <button class="category-btn" data-cat="numbers" aria-pressed="false">Numbers</button>
+          <button class="category-btn" data-cat="objects" aria-pressed="false">Objects</button>
+        </div>
       </div>
       <div class="toolbar" role="toolbar" aria-label="controls">
         <button class="btn" id="soundToggle">🔊 Sound: On</button>
@@ -93,45 +110,83 @@
     </header>
 
     <section class="grid" aria-label="learning cards">
-      <div class="tile" data-word="Apple" data-voice="Apple" tabindex="0">
-        <span class="emoji">🍎</span>
-        <span class="label">Apple</span>
-      </div>
-      <div class="tile" data-word="Ball" data-voice="Ball" tabindex="0">
-        <span class="emoji">🔴</span>
-        <span class="label">Ball</span>
-      </div>
-      <div class="tile" data-word="Cat" data-voice="Cat" tabindex="0">
+      <!-- Animals -->
+      <div class="tile" data-word="Cat" data-cat="animals" tabindex="0">
         <span class="emoji">🐱</span>
         <span class="label">Cat</span>
       </div>
-      <div class="tile" data-word="Dog" data-voice="Dog" tabindex="0">
+      <div class="tile" data-word="Dog" data-cat="animals" tabindex="0">
         <span class="emoji">🐶</span>
         <span class="label">Dog</span>
       </div>
+      <div class="tile" data-word="Bird" data-cat="animals" tabindex="0">
+        <span class="emoji">🐦</span>
+        <span class="label">Bird</span>
+      </div>
+      <div class="tile" data-word="Fish" data-cat="animals" tabindex="0">
+        <span class="emoji">🐟</span>
+        <span class="label">Fish</span>
+      </div>
 
-      <div class="tile" data-word="Blue" data-voice="Blue" tabindex="0">
+      <!-- Colors -->
+      <div class="tile" data-word="Red" data-cat="colors" tabindex="0">
+        <span class="emoji">🔴</span>
+        <span class="label">Red</span>
+      </div>
+      <div class="tile" data-word="Blue" data-cat="colors" tabindex="0">
         <span class="emoji">🔵</span>
         <span class="label">Blue</span>
       </div>
-      <div class="tile" data-word="Green" data-voice="Green" tabindex="0">
+      <div class="tile" data-word="Green" data-cat="colors" tabindex="0">
         <span class="emoji">🟢</span>
         <span class="label">Green</span>
       </div>
-      <div class="tile" data-word="One" data-voice="One" tabindex="0">
+      <div class="tile" data-word="Yellow" data-cat="colors" tabindex="0">
+        <span class="emoji">🟡</span>
+        <span class="label">Yellow</span>
+      </div>
+
+      <!-- Numbers -->
+      <div class="tile" data-word="One" data-cat="numbers" tabindex="0">
         <span class="emoji">1️⃣</span>
         <span class="label">One</span>
       </div>
-      <div class="tile" data-word="Two" data-voice="Two" tabindex="0">
+      <div class="tile" data-word="Two" data-cat="numbers" tabindex="0">
         <span class="emoji">2️⃣</span>
         <span class="label">Two</span>
+      </div>
+      <div class="tile" data-word="Three" data-cat="numbers" tabindex="0">
+        <span class="emoji">3️⃣</span>
+        <span class="label">Three</span>
+      </div>
+      <div class="tile" data-word="Four" data-cat="numbers" tabindex="0">
+        <span class="emoji">4️⃣</span>
+        <span class="label">Four</span>
+      </div>
+
+      <!-- Objects -->
+      <div class="tile" data-word="Apple" data-cat="objects" tabindex="0">
+        <span class="emoji">🍎</span>
+        <span class="label">Apple</span>
+      </div>
+      <div class="tile" data-word="Ball" data-cat="objects" tabindex="0">
+        <span class="emoji">⚽️</span>
+        <span class="label">Ball</span>
+      </div>
+      <div class="tile" data-word="Book" data-cat="objects" tabindex="0">
+        <span class="emoji">📚</span>
+        <span class="label">Book</span>
+      </div>
+      <div class="tile" data-word="Car" data-cat="objects" tabindex="0">
+        <span class="emoji">🚗</span>
+        <span class="label">Car</span>
       </div>
     </section>
 
     <section class="display" aria-live="polite" aria-atomic="true">
       <div class="big" id="bigEmoji">👋</div>
       <div>
-        <div class="word" id="bigWord">Tap a card to learn</div>
+        <div class="word" id="bigWord">Choose a category and tap a card</div>
         <div class="desc" id="bigDesc">You'll see the word here and hear it aloud if sound is on.</div>
       </div>
     </section>
@@ -143,15 +198,16 @@
   </main>
 
   <script>
-    // Simple interactivity: show word, big emoji, and speak using Web Speech API.
     (function(){
-      const tiles = document.querySelectorAll('.tile');
+      const tiles = Array.from(document.querySelectorAll('.tile'));
       const bigEmoji = document.getElementById('bigEmoji');
       const bigWord = document.getElementById('bigWord');
       const bigDesc = document.getElementById('bigDesc');
       const soundToggle = document.getElementById('soundToggle');
       const resetBtn = document.getElementById('resetBtn');
+      const categoryBtns = Array.from(document.querySelectorAll('.category-btn'));
       let soundOn = true;
+      let activeCategory = 'all';
 
       function speak(text){
         if(!soundOn) return;
@@ -166,19 +222,40 @@
 
       function tileAction(tile){
         const word = tile.dataset.word || '';
-        const voice = tile.dataset.voice || word;
         const emoji = tile.querySelector('.emoji')?.textContent || '✨';
         bigEmoji.textContent = emoji;
         bigWord.textContent = word;
         bigDesc.textContent = 'Great! This is "' + word + '".';
-        // small animation
         tile.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:260});
-        speak(voice);
+        speak(word);
+      }
+
+      function filterCategory(cat){
+        activeCategory = cat;
+        tiles.forEach(t=>{
+          const tcat = t.dataset.cat || 'all';
+          if(cat === 'all' || tcat === cat){
+            t.classList.remove('hidden');
+            t.style.pointerEvents = '';
+            t.style.opacity = '';
+          } else {
+            t.classList.add('hidden');
+            t.style.pointerEvents = 'none';
+            t.style.opacity = '0.18';
+          }
+        });
+        categoryBtns.forEach(b=> b.setAttribute('aria-pressed', b.dataset.cat === cat ? 'true' : 'false'));
+        speak(cat === 'all' ? 'Showing all categories' : 'Showing ' + cat);
       }
 
       tiles.forEach(t=>{
         t.addEventListener('click',()=>tileAction(t));
         t.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tileAction(t); } });
+      });
+
+      categoryBtns.forEach(b=>{
+        b.addEventListener('click', ()=> filterCategory(b.dataset.cat));
+        b.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); filterCategory(b.dataset.cat); } });
       });
 
       soundToggle.addEventListener('click', ()=>{
@@ -188,21 +265,26 @@
 
       resetBtn.addEventListener('click', ()=>{
         bigEmoji.textContent = '👋';
-        bigWord.textContent = 'Tap a card to learn';
+        bigWord.textContent = 'Choose a category and tap a card';
         bigDesc.textContent = "You'll see the word here and hear it aloud if sound is on.";
         if('speechSynthesis' in window) window.speechSynthesis.cancel();
+        // reset to all
+        filterCategory('all');
       });
 
-      // Friendly first-time hint: small demo after load
+      // initial friendly demo highlight
       window.addEventListener('load',()=>{
         setTimeout(()=>{
-          // gently highlight first tile
-          const first = tiles[0];
-          first.animate([{boxShadow:'0 6px 16px rgba(20,40,60,0.06)'},{boxShadow:'0 16px 36px rgba(20,40,60,0.12)'}],{duration:800,iterations:2});
-          // speak a welcome if allowed
-          speak('Welcome! Tap any card to learn an English word.');
+          const first = tiles.find(t=>!t.classList.contains('hidden')) || tiles[0];
+          if(first){
+            first.animate([{boxShadow:'0 6px 16px rgba(20,40,60,0.06)'},{boxShadow:'0 16px 36px rgba(20,40,60,0.12)'}],{duration:800,iterations:2});
+          }
+          speak('Welcome! Choose a category and tap any card to learn a word.');
         },600);
       });
+
+      // make sure initial filter shows all
+      filterCategory('all');
 
     })();
   </script>
