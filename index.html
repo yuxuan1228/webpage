@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>首页 - Webpage</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;max-width:800px;margin:40px auto;padding:0 16px;line-height:1.6;color:#333}
+    header{display:flex;align-items:center;gap:12px}
+    h1{margin:0}
+    footer{margin-top:40px;color:#666;font-size:0.9em}
+    button{padding:8px 12px;border-radius:4px;border:1px solid #ccc;background:#f6f6f6;cursor:pointer}
+    button:hover{background:#eee}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>欢迎来到我的网页</h1>
+  </header>
+  <main>
+    <p>这是一个简单的 <code>index.html</code> 示例文件。你可以根据需要编辑此文件以添加内容、样式和脚本。</p>
+    <ul>
+      <li>作者: yuxuan1228</li>
+      <li>仓库: webpage</li>
+      <li>创建日期: 2026-07-22</li>
+    </ul>
+
+    <section>
+      <h2>示例交互</h2>
+      <button id="helloBtn">点击我</button>
+      <p id="msg" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer>
+    <p>版权所有 &copy; 2026</p>
+  </footer>
+  <script>
+    document.getElementById('helloBtn').addEventListener('click', function(){
+      document.getElementById('msg').textContent = '你好！这是一个示例交互。';
+    });
+  </script>
+</body>
+</html>
