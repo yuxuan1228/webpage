@@ -35,6 +35,15 @@
     .btn{background:var(--accent1);border:none;color:white;padding:8px 12px;border-radius:12px;cursor:pointer;font-weight:700}
     .btn.alt{background:var(--accent3);color:#074f3b}
 
+    nav.site-nav{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+    .nav-link{
+      background:#fff;border:1px solid #f0f0f0;padding:8px 12px;border-radius:12px;
+      cursor:pointer;font-weight:700;text-decoration:none;color:#073b4c;
+    }
+    .nav-link[aria-current="page"]{
+      background:linear-gradient(90deg,var(--accent2),var(--accent3));color:#073b4c;border:none;
+    }
+
     /* categories */
     .categories{display:flex;gap:8px;margin-top:12px}
     .category-btn{background:#fff;border:1px solid #f0f0f0;padding:8px 12px;border-radius:12px;cursor:pointer;font-weight:700}
@@ -95,6 +104,10 @@
       <div>
         <h1>Fun English for Kids</h1>
         <p class="lead">Bright, playful lessons — choose a category and tap a card to see and hear the word!</p>
+        <nav class="site-nav" aria-label="Site pages">
+          <a class="nav-link" href="index.html" aria-current="page">Home</a>
+          <a class="nav-link" href="site-core.html">Site Core</a>
+        </nav>
         <div class="categories" role="tablist" aria-label="Categories">
           <button class="category-btn" data-cat="all" aria-pressed="true">All</button>
           <button class="category-btn" data-cat="animals" aria-pressed="false">Animals</button>
